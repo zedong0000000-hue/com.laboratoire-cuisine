@@ -20,10 +20,15 @@ jobs:
       - name: Keystore
         run: rm -f debug.keystore && keytool -genkeypair -noprompt -keystore debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=Android Debug,O=Android,C=US"
       - uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '9.3.1'
       - name: Build Debug APK
-        run: if [ -f gradlew ] && [ -f gradle/wrapper/gradle-wrapper.jar ]; then sed -i 's/\r$//' gradlew && chmod +x gradlew && ./gradlew :app:assembleDebug --no-daemon; else gradle :app:assembleDebug --no-daemon; fi
+        run: |
+          if [ -f gradlew ] && [ -f gradle/wrapper/gradle-wrapper.jar ]; then
+            sed -i 's/\r$//' gradlew
+            chmod +x gradlew
+            ./gradlew :app:assembleDebug --no-daemon
+          else
+            curl -fsSL https://services.gradle.org/distributions/gradle-9.3.1-bin.zip -o /tmp/g.zip && unzip -q /tmp/g.zip -d /tmp && /tmp/gradle-9.3.1/bin/gradle :app:assembleDebug --no-daemon
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: atelier-cuisine-debug-apk
