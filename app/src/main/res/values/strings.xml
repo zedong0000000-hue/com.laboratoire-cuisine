@@ -1,0 +1,24 @@
+<resources>
+    <string name="app_name">Atelier Cuisine</string>
+    <string name="nav_catalogue">Catalogue</string>
+    <string name="nav_recipes">Recettes</string>
+    <string name="nav_health_canada">Santé CA</string>
+    <string name="nav_chef_ai">Chef IA</string>
+    <string name="nav_ateliers">Ateliers</string>
+    <string name="nav_techniques">Gestes</string>
+    <string name="nav_favoris">Carnet</string>
+    <string name="search_placeholder">Rechercher un atelier, un ingrédient…</string>
+    <string name="start_workshop">Démarrer l\'atelier</string>
+    <string name="ingredients_title">Ingrédients</string>
+    <string name="equipment_title">Matériel requis</string>
+    <string name="steps_title">Déroulé pas à pas</string>
+    <string name="servings_label">Convives</string>
+    <string name="chef_tip_label">Conseil du chef</string>
+    <string name="timer_start">Lancer</string>
+    <string name="timer_pause">Pause</string>
+    <string name="timer_reset">Réinitialiser</string>
+    <string name="timer_done">Minuterie terminée !</string>
+    <string name="previous_step">Précédent</string>
+    <string name="next_step">Étape suivante</string>
+    <string name="finish_workshop">Terminer l\'atelier</string>
+</resources>

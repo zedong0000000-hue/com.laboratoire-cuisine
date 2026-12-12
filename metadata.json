@@ -1,0 +1,6 @@
+{
+  "name": "Atelier Cuisine",
+  "description": "Ateliers de cuisine guidés, fiches techniques de chef et minuteurs interactifs.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

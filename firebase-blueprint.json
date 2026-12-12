@@ -1,0 +1,123 @@
+{
+  "entities": {
+    "UserRecipe": {
+      "title": "UserRecipe",
+      "description": "Recette personnelle ou commerciale créée par l'utilisateur avec vérification et approbation Santé Canada.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "description": "UID de l'utilisateur authentifié propriétaire de la recette."
+        },
+        "title": {
+          "type": "string",
+          "description": "Nom de la recette (2 à 120 caractères)."
+        },
+        "mode": {
+          "type": "string",
+          "enum": ["PERSONAL", "COMMERCIAL"],
+          "description": "Espace Personnel ou Commercial."
+        },
+        "category": {
+          "type": "string",
+          "description": "Catégorie culinaire."
+        },
+        "servings": {
+          "type": "integer",
+          "description": "Nombre de portions (1 à 500)."
+        },
+        "prepMinutes": {
+          "type": "integer",
+          "description": "Temps total de préparation/cuisson en minutes."
+        },
+        "targetTempC": {
+          "type": "integer",
+          "description": "Température interne cible de cuisson ou de service en °C."
+        },
+        "shelfLifeDays": {
+          "type": "integer",
+          "description": "Durée de conservation en jours."
+        },
+        "storageCondition": {
+          "type": "string",
+          "description": "Conditions d'entreposage (ex: Réfrigéré <= 4 °C)."
+        },
+        "ingredientsSummary": {
+          "type": "string",
+          "description": "Liste des ingrédients avec quantités/poids."
+        },
+        "stepsSummary": {
+          "type": "string",
+          "description": "Étapes de préparation et contrôle thermique."
+        },
+        "allergens": {
+          "type": "array",
+          "description": "Allergènes prioritaires Santé Canada déclarés."
+        },
+        "approvalStatus": {
+          "type": "string",
+          "enum": ["DRAFT", "APPROVED", "NEEDS_REVISION"],
+          "description": "Statut d'approbation Santé Canada."
+        },
+        "complianceScore": {
+          "type": "integer",
+          "description": "Score de conformité Santé Canada (0 à 100)."
+        },
+        "complianceSummary": {
+          "type": "string",
+          "description": "Résumé de l'audit réglementaire Santé Canada."
+        },
+        "requiredFixes": {
+          "type": "array",
+          "description": "Correctifs requis pour l'approbation commerciale."
+        },
+        "labelPreview": {
+          "type": "string",
+          "description": "Aperçu de l'étiquette d'ingrédients conforme ACIA / Santé Canada."
+        },
+        "chefNotes": {
+          "type": "string",
+          "description": "Notes du chef ou de production."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Date de création (FieldValue.serverTimestamp())."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Date de dernière modification (FieldValue.serverTimestamp())."
+        }
+      },
+      "required": [
+        "userId",
+        "title",
+        "mode",
+        "category",
+        "servings",
+        "prepMinutes",
+        "targetTempC",
+        "shelfLifeDays",
+        "storageCondition",
+        "ingredientsSummary",
+        "stepsSummary",
+        "allergens",
+        "approvalStatus",
+        "complianceScore",
+        "complianceSummary",
+        "requiredFixes",
+        "labelPreview",
+        "chefNotes",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/recipes/{recipeId}": {
+      "schema": { "$ref": "#/entities/UserRecipe" },
+      "description": "Collection des recettes personnelles et commerciales de l'utilisateur."
+    }
+  }
+}
